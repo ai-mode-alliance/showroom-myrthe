@@ -169,6 +169,7 @@
       document.getElementById("opties").hidden = false;
       status(r.artikelen.length + " artikelen gelezen.", false);
       bereken();
+      document.getElementById("resultaat").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function bereken() {

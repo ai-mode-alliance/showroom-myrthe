@@ -133,6 +133,9 @@ h2 { font-size: 28px; margin-bottom: 20px; }
   padding: 24px;
   background: var(--mob-green);
 }
+.tool { position: relative; }
+.tool a.titel::after { content: ""; position: absolute; inset: 0; }
+.tool:has(a.titel):hover { outline: 2px solid var(--zwart); outline-offset: -2px; }
 .tool.leeg { background: var(--wit); outline: 1px dashed var(--zwart); outline-offset: -8px; padding: 32px; }
 .nummer { font-family: var(--subtitel); font-size: 20px; }
 .titel { font-size: 18px; }
