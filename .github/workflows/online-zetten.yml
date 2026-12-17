@@ -1,0 +1,100 @@
+# Zet de showroom online bij Cloudflare, bij elke nieuwe versie op main.
+# De sleutel (CLOUDFLARE_API_TOKEN) staat als secret in de GitHub-organisatie.
+# De naam van de Worker (en dus het webadres) volgt vanzelf uit de naam van de repository.
+name: Online zetten
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: online-zetten
+  cancel-in-progress: true
+
+jobs:
+  online:
+    # Niet in het sjabloon zelf, alleen in de showrooms die ervan gemaakt zijn.
+    if: github.repository != 'ai-mode-alliance/showroom-sjabloon'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controleer de sleutel
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PRIVE: ${{ github.event.repository.private }}
+        run: |
+          if [ -z "$CF_TOKEN" ] && [ "$PRIVE" = "true" ]; then
+            echo "::error::Deze repository is privé. Een showroom moet openbaar zijn, anders komt de Cloudflare-sleutel er niet bij. Zet hem openbaar met: gh repo edit --visibility public --accept-visibility-change-consequences"
+            exit 1
+          fi
+          if [ -z "$CF_TOKEN" ]; then
+            echo "::error::De Cloudflare-sleutel ontbreekt (secret CLOUDFLARE_API_TOKEN in de organisatie). Meld dit bij Rob of Jeroen."
+            exit 1
+          fi
+
+      # Het wachtwoord voor de tools (alles onder /tools/) is het repository-secret TOOL_WACHTWOORD.
+      # Het slot is optioneel. Staat het secret er niet, dan staan de tools open (iedereen met de
+      # link kan ze zien). SLOT=uit zorgt dat een eerder gezet wachtwoord dan ook echt niet meer
+      # telt, want Cloudflare bewaart een geheim tot het expliciet wordt verwijderd.
+      # Koppelingen met andere systemen: een repository-secret waarvan de naam begint met KOPPEL_
+      # (bijvoorbeeld KOPPEL_SHOPWARE) gaat mee naar Cloudflare, zodat koppelingen.js ermee gegevens
+      # kan ophalen. Zet daarvoor per koppeling één regel in het blok "Koppelingen" hieronder.
+      # (Alle secrets in één keer doorgeven met toJSON(secrets) kan niet: dan wacht GitHub bij elke
+      # run op handmatige goedkeuring.) Een koppeling mag alleen achter het wachtwoord: zonder
+      # TOOL_WACHTWOORD stopt deze stap. Waarden komen nooit in de log; alleen de namen.
+      - name: Online zetten bij Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ccf3986a2a01b03348b13f25ec5e7af2
+          REPO: ${{ github.event.repository.name }}
+          TOOL_WACHTWOORD: ${{ secrets.TOOL_WACHTWOORD }}
+          # Koppelingen: één regel per KOPPEL_-geheim, in deze vorm (zonder het hekje ervoor):
+          # KOPPEL_VOORBEELD: ${{ secrets.KOPPEL_VOORBEELD }}
+        shell: bash
+        run: |
+          set -o pipefail
+          umask 077
+          NAAM=$(printf '%s' "$REPO" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+//; s/-+$//' | cut -c1-54)
+          KOPPEL="$RUNNER_TEMP/koppel.json"
+          jq -n 'env | with_entries(select((.key | startswith("KOPPEL_")) and .value != ""))' > "$KOPPEL"
+          KOPPELNAMEN=$(jq -r 'keys | join(", ")' "$KOPPEL")
+          if [ -n "$KOPPELNAMEN" ] && [ -z "$TOOL_WACHTWOORD" ]; then
+            rm -f "$KOPPEL"
+            echo "::error::Er staat een koppeling klaar ($KOPPELNAMEN), maar nog geen wachtwoord op de tools. Een koppeling met echte gegevens mag alleen achter een wachtwoord. Zet eerst het secret TOOL_WACHTWOORD (minstens 10 tekens) en zet de showroom daarna opnieuw online."
+            exit 1
+          fi
+          OPTIES=(--var SLOT:uit)
+          if [ -n "$TOOL_WACHTWOORD" ]; then
+            if [ "${#TOOL_WACHTWOORD}" -lt 10 ]; then
+              rm -f "$KOPPEL"
+              echo "::error::Het wachtwoord voor de tools (TOOL_WACHTWOORD) is te kort. Kies er een van minstens 10 tekens."
+              exit 1
+            fi
+            BESTAND="$RUNNER_TEMP/geheimen.json"
+            jq --arg w "$TOOL_WACHTWOORD" '. + {TOOL_WACHTWOORD: $w}' "$KOPPEL" > "$BESTAND"
+            OPTIES=(--secrets-file "$BESTAND" --var SLOT:aan)
+            SLOT="De tools staan achter het wachtwoord."
+            if [ -n "$KOPPELNAMEN" ]; then
+              SLOT="$SLOT Koppelingen die meegaan: $KOPPELNAMEN."
+            fi
+          else
+            SLOT="De tools staan open: iedereen met de link kan ze zien. Wil je ze echt gaan gebruiken, zet er dan een wachtwoord op (secret TOOL_WACHTWOORD)."
+          fi
+          npx --yes wrangler@4 deploy --name "$NAAM" "${OPTIES[@]}" 2>&1 | tee uitvoer.txt
+          rm -f "$RUNNER_TEMP/geheimen.json" "$KOPPEL"
+          ADRES=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' uitvoer.txt | head -1)
+          {
+            echo "### De showroom staat online"
+            echo ""
+            echo "${ADRES:-Adres niet gevonden, kijk in de stap hierboven.}"
+            echo ""
+            echo "$SLOT"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Adres: $ADRES"
+          echo "$SLOT"

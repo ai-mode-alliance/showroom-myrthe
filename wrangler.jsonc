@@ -1,0 +1,13 @@
+{
+  // Instellingen voor Cloudflare. Bij het online zetten krijgt de Worker vanzelf de naam van de repository.
+  "name": "showroom-sjabloon",
+  "compatibility_date": "2026-12-01",
+  // worker.js is het slot op de tools (alles onder /tools/). Hij kijkt bij elk bezoek eerst mee
+  // en laat de rest van de showroom gewoon door.
+  "main": "worker.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
