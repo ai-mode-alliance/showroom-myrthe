@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trendherkenning | Showroom van Myrthe</title>
+  <meta name="description" content="Een tool die voor onze artikelen de juiste trend voorstelt, met foto, zodat wij per trend kunnen goedkeuren.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <style>
+    .terug { color: inherit; font-family: var(--titel); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .kop.klein { padding: 40px 32px 56px; }
+    .kop.klein h1 { font-size: clamp(28px, 5vw, 44px); margin-bottom: 12px; }
+    .label { display: inline-block; padding: 6px 16px; background: var(--zwart); color: var(--wit); font-family: var(--titel); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .werkvlak { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .groepkop { font-family: var(--titel); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 8px; }
+    .lijst { background: var(--wit); margin-bottom: 20px; }
+    .lijst button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-top: 1px solid var(--earth-grey); background: transparent; font: inherit; text-align: left; cursor: pointer; }
+    .lijst button:first-child { border-top: 0; }
+    .lijst button.aan { background: var(--misty-blue); font-weight: 600; }
+    .lijst .tel { font-size: 13px; }
+    .koprij { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .koprij h2 { font-size: 22px; margin: 0; flex: 1; }
+    .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+    .kaart { display: block; cursor: pointer; }
+    .foto { position: relative; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: var(--subtitel); font-size: 15px; border: 1px solid var(--zwart); }
+    .foto input { position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; accent-color: var(--zwart); }
+    .kaart .naam2 { font-weight: 600; margin-top: 8px; font-size: 15px; }
+    .kaart .klein { font-size: 12px; line-height: 1.4; }
+    .kaart.onzeker { opacity: 0.55; cursor: default; }
+    .onzekerlabel { position: absolute; top: 10px; left: 10px; background: var(--wit); font-size: 11px; padding: 2px 8px; }
+    .acties { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+    .knop { padding: 12px 24px; border: 1px solid var(--zwart); background: var(--zwart); color: var(--wit); font-family: var(--titel); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .knop.licht { background: var(--wit); color: var(--zwart); }
+    .melding { font-size: 14px; }
+    .melding.fout { color: #a00000; }
+    .nieuw { background: var(--zwart); color: var(--wit); font-family: var(--titel); font-weight: 400; font-size: 10px; letter-spacing: 0.06em; padding: 3px 10px; margin-left: 8px; text-transform: uppercase; vertical-align: middle; }
+    table.gegevens { width: 100%; border-collapse: collapse; background: var(--wit); font-size: 14px; }
+    table.gegevens th, table.gegevens td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--earth-grey); vertical-align: top; }
+    table.gegevens th { font-family: var(--titel); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; border-top: 0; background: var(--misty-blue); }
+    .tabelrand { overflow-x: auto; }
+    @media (max-width: 720px) { .werkvlak { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="balk">
+    <a class="terug" href="../../index.html">Terug naar de showroom</a>
+    <span>Tool 01</span>
+  </div>
+
+  <header class="kop klein">
+    <p class="subtitel">Tool 01</p>
+    <h1>Trendherkenning</h1>
+    <p class="intro">Per trend zie je met foto welke artikelen erbij passen. Jij keurt goed wat klopt.</p>
+    <p style="margin-top:20px"><span class="label">Voorbeeldgegevens, verzonnen</span></p>
+  </header>
+
+  <main>
+    <section class="blok" aria-labelledby="scherm">
+      <p class="subtitel">Het scherm</p>
+      <h2 id="scherm">Trends beoordelen</h2>
+      <div class="werkvlak">
+        <div>
+          <p class="groepkop">Bestaande trends</p>
+          <div class="lijst" id="lijst1"></div>
+          <p class="groepkop">Nieuwe trends</p>
+          <div class="lijst" id="lijst2"></div>
+        </div>
+        <div>
+          <div class="koprij" id="kop"></div>
+          <div class="raster" id="raster"></div>
+          <div class="acties" id="acties"></div>
+        </div>
+      </div>
+      <div class="acties" style="border-top:1px solid var(--zwart);margin-top:32px;padding-top:20px">
+        <button class="knop licht" id="download" type="button">Download importlijst voor de PIM</button>
+        <span class="melding" id="melding">De lijst bevat NC_Id en Trend, alleen van goedgekeurde trends.</span>
+      </div>
+    </section>
+
+    <section class="blok" aria-labelledby="gegevens">
+      <p class="subtitel">Waar het scherm op leunt</p>
+      <h2 id="gegevens">Gegevens die we gebruiken</h2>
+      <p>Alles in het scherm hierboven is verzonnen, maar heeft de vorm van de PIM-export. Zo heten de velden daar:</p>
+      <div class="tabelrand">
+        <table class="gegevens">
+          <thead><tr><th>Wat het scherm toont</th><th>Heet in de PIM-export</th><th>Waarvoor</th></tr></thead>
+          <tbody>
+            <tr><td>Artikelnummer</td><td>NC_Id</td><td>Herkent het artikel. Staat ook in de importlijst.</td></tr>
+            <tr><td>Naam van het artikel</td><td>Naam Ballegooyen Modes Nederlands</td><td>Titel onder de foto.</td></tr>
+            <tr><td>Soort artikel</td><td>Artikelgroep</td><td>Helpt de tool, bijvoorbeeld bij blouses of broeken.</td></tr>
+            <tr><td>Tekst bij het artikel</td><td>Omschrijving Ballegooyen Modes Nederlands</td><td>Een van de twee bronnen om een trend te herkennen.</td></tr>
+            <tr><td>Foto</td><td>Afbeeldingen</td><td>Eén foto-adres per artikel. De tweede bron, en voor jou het bewijs.</td></tr>
+            <tr><td>Huidige trend</td><td>Trend</td><td>Alleen artikelen zonder trend krijgen een voorstel.</td></tr>
+            <tr><td>Seizoen</td><td>Seizoenscode</td><td>Voor het filter op winter 2026.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:20px"><strong>Verzonnen in dit scherm:</strong> de voorgestelde trend per artikel, de zekerheid in procenten en de nieuwe trends. Die komen later van de AI.</p>
+      <p><strong>Niet gebruikt:</strong> Dessin (leeg in de export) en Materiaal (bijna nergens ingevuld).</p>
+      <p><strong>Vraag aan jou:</strong> klopt dit? Wat heet bij jullie anders, of ontbreekt er iets?</p>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <p>Jouw stijl, onze passie</p>
+  </footer>
+
+  <script>
+    var NAMEN = ["Blouse Dakota", "Pantalon Ruiter", "Rok Lenthe", "Jurk Maud", "Top Sanne", "Vest Fleur", "Overshirt Bo", "Sjaal Isa"];
+    var KLEUREN = ["var(--misty-blue)", "var(--earth-grey)", "var(--mob-green)", "var(--wit)"];
+    function maak(basis, aantal, onzeker) {
+      var a = [];
+      for (var i = 0; i < aantal; i++) {
+        a.push({
+          id: String(9000000 + basis * 100 + i),
+          naam: NAMEN[i % NAMEN.length],
+          zeker: i >= aantal - onzeker ? 62 + i : 91 + (i * 3) % 9,
+          bron: ["foto", "foto en tekst", "foto"][i % 3],
+          ok: i < aantal - onzeker,
+          kleur: KLEUREN[i % 4]
+        });
+      }
+      return a;
+    }
+    var TRENDS = [
+      { naam: "Checks", nieuw: false, a: maak(1, 8, 2) },
+      { naam: "Party", nieuw: false, a: maak(2, 7, 1) },
+      { naam: "Leather Look", nieuw: false, a: maak(3, 6, 1) },
+      { naam: "Cozy Jacks", nieuw: false, a: maak(4, 5, 0) },
+      { naam: "Panterprint", nieuw: true, a: maak(5, 6, 1) },
+      { naam: "Streepprint", nieuw: true, a: maak(6, 8, 1) }
+    ];
+    var huidig = 0, klaar = {};
+    function leeg(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+    function aantalAan(t) { return t.a.filter(function (x) { return x.ok && x.v; }).length; }
+
+    function zijkant() {
+      [false, true].forEach(function (nieuw, g) {
+        var h = "";
+        TRENDS.forEach(function (t, i) {
+          if (t.nieuw !== nieuw) return;
+          var tel = klaar[i] ? "Goedgekeurd: " + klaar[i] : t.a.filter(function (x) { return x.ok; }).length + " artikelen";
+          h += '<button type="button" data-i="' + i + '" class="' + (i === huidig ? "aan" : "") + '"><span>' + leeg(t.naam) + '</span><span class="tel">' + tel + "</span></button>";
+        });
+        var el = document.getElementById("lijst" + (g + 1));
+        el.innerHTML = h;
+        el.querySelectorAll("button").forEach(function (b) { b.onclick = function () { huidig = +b.dataset.i; toon(); }; });
+      });
+    }
+
+    function toon() {
+      var t = TRENDS[huidig], h = "";
+      t.a.forEach(function (x) { if (x.ok && x.v === undefined) x.v = true; });
+      zijkant();
+      t.a.forEach(function (x) {
+        h += '<label class="kaart' + (x.ok ? "" : " onzeker") + '"><div class="foto" style="background:' + x.kleur + '">Foto uit de PIM'
+          + (x.ok ? '<input type="checkbox" data-id="' + x.id + '"' + (x.v ? " checked" : "") + ">" : '<span class="onzekerlabel">Te onzeker</span>')
+          + '</div><div class="naam2">' + leeg(x.naam) + '</div><div class="klein">NC_Id ' + x.id + "<br>" + x.zeker + "% zeker, herkend op " + x.bron + "</div></label>";
+      });
+      document.getElementById("kop").innerHTML = "<h2>" + leeg(t.naam) + (t.nieuw ? '<span class="nieuw">Nieuw voorstel</span>' : "") + '</h2><button class="knop licht" type="button" id="alles">Alles aan of uit</button>';
+      document.getElementById("raster").innerHTML = h;
+      document.getElementById("acties").innerHTML = '<button class="knop" type="button" id="keur">Keur ' + aantalAan(t) + " artikelen goed voor " + leeg(t.naam) + '</button><span class="melding" id="ms">'
+        + (klaar[huidig] ? "Goedgekeurd: " + klaar[huidig] + " artikelen." : t.nieuw ? "Maak deze trend ook aan in de PIM voordat je importeert." : "Vage artikelen zijn onder de zekerheidsgrens en blijven leeg.") + "</span>";
+      document.querySelectorAll("#raster input").forEach(function (c) {
+        c.onchange = function () { t.a.forEach(function (x) { if (x.id === c.dataset.id) x.v = c.checked; }); delete klaar[huidig]; toon(); };
+      });
+      document.getElementById("alles").onclick = function () {
+        var iets = t.a.some(function (x) { return x.ok && x.v; });
+        t.a.forEach(function (x) { if (x.ok) x.v = !iets; });
+        delete klaar[huidig]; toon();
+      };
+      document.getElementById("keur").onclick = function () {
+        var n = aantalAan(t), ms = document.getElementById("ms");
+        if (!n) { ms.className = "melding fout"; ms.textContent = "Vink eerst minstens één artikel aan."; return; }
+        klaar[huidig] = n; toon();
+      };
+    }
+
+    document.getElementById("download").onclick = function () {
+      var n = 0, k = 0, m = document.getElementById("melding");
+      Object.keys(klaar).forEach(function (i) { n += klaar[i]; k++; });
+      if (!n) { m.className = "melding fout"; m.textContent = "Keur eerst een trend goed."; return; }
+      m.className = "melding";
+      m.textContent = "Importlijst klaar met " + n + " artikelen uit " + k + " goedgekeurde trends. In dit voorbeeld wordt er nog niets gedownload.";
+    };
+    toon();
+  </script>
+</body>
+</html>
