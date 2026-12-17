@@ -1,0 +1,123 @@
+/* Stijl geïnspireerd op ballegooyenmodes.com: zachte groengrijze tint, zwart en wit, brede koppen. */
+:root {
+  --salie: #d5d7ca;
+  --salie-licht: #e9eae2;
+  --zwart: #000;
+  --wit: #fff;
+  --kop: "Monument Extended", "Verdana", "Segoe UI", sans-serif;
+  --tekst: "Mori", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--tekst);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--zwart);
+  background: var(--wit);
+}
+
+.balk {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 32px;
+  background: var(--salie);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kop {
+  padding: 72px 32px 64px;
+  text-align: center;
+  background: var(--salie-licht);
+}
+
+.merk {
+  margin: 0 0 32px;
+  font-family: var(--kop);
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+.merk span {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+h1, h2 {
+  font-family: var(--kop);
+  font-weight: 400;
+  margin: 0;
+}
+h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.15; }
+h2 { font-size: 24px; margin-bottom: 24px; }
+
+.intro {
+  max-width: 560px;
+  margin: 20px auto 0;
+  font-size: 18px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.blok { padding: 64px 0 0; }
+
+.kaart {
+  padding: 32px;
+  background: var(--salie);
+}
+.kaart p { margin: 0; }
+.naam { font-family: var(--kop); font-size: 28px; line-height: 1.2; }
+.rol { margin-top: 8px !important; font-weight: 600; font-size: 18px; }
+.bedrijf { margin-top: 12px !important; }
+
+.tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 180px;
+  padding: 24px;
+  border: 1px solid var(--zwart);
+}
+.tool.leeg { border-style: dashed; background: var(--wit); }
+.nummer { font-size: 14px; font-weight: 600; }
+.titel { font-family: var(--kop); font-size: 20px; }
+.status {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 18px;
+  background: var(--zwart);
+  color: var(--wit);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.voet {
+  margin-top: 96px;
+  padding: 32px;
+  text-align: center;
+  background: var(--salie);
+  font-size: 14px;
+}
+.voet p { margin: 0; }
+
+@media (max-width: 560px) {
+  .balk, .kop, main, .voet { padding-left: 20px; padding-right: 20px; }
+  .kop { padding-top: 48px; padding-bottom: 48px; }
+}

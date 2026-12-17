@@ -1,4 +1,13 @@
-# Showroom
+# Showroom van Myrthe
+
+Myrthe is Ecommerce & marketing specialist bij Ballegooyen Modes, een familiebedrijf in mode sinds 1964 in Dussen.
+
+## Onze drie afspraken
+
+1. Myrthe is geen developer, dus leg alles uit in gewone taal.
+2. Myrthe vraagt alles wat ze niet snapt.
+3. Eerst een plan, dan pas bouwen.
+
 
 Dit is de showroom van een deelnemer aan de Claude Code-sessies van de AI Mode Alliance (EK Retail, 17 december en 19 januari). De showroom is een eigen website waarop de deelnemer laat zien wat hij of zij in deze reeks bouwt. Elke tool komt als eigen pagina in deze showroom.
 
