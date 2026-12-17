@@ -11,33 +11,46 @@
     .kop.klein { padding: 40px 32px 56px; }
     .kop.klein h1 { font-size: clamp(28px, 5vw, 44px); margin-bottom: 12px; }
     .label { display: inline-block; padding: 6px 16px; background: var(--zwart); color: var(--wit); font-family: var(--titel); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .kader.vlak { margin-bottom: 24px; }
+    .rij { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .rij + .rij { margin-top: 16px; }
+    .knop { padding: 12px 24px; border: 1px solid var(--zwart); background: var(--zwart); color: var(--wit); font-family: var(--titel); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .knop.licht { background: var(--wit); color: var(--zwart); }
+    label.veld { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    select { font: inherit; padding: 8px 12px; border: 1px solid var(--zwart); background: var(--wit); }
+    input[type=file] { font: inherit; max-width: 100%; }
+    .melding { font-size: 14px; }
+    .melding.fout { color: #a00000; }
+    .cijfers { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0 12px 24px 0; }
+    .cijfers div { background: var(--wit); padding: 14px 16px; }
+    .cijfers b { display: block; font-family: var(--titel); font-size: 22px; font-weight: 900; }
+    .cijfers span { font-size: 13px; }
     .werkvlak { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
     .groepkop { font-family: var(--titel); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 8px; }
     .lijst { background: var(--wit); margin-bottom: 20px; }
     .lijst button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-top: 1px solid var(--earth-grey); background: transparent; font: inherit; text-align: left; cursor: pointer; }
     .lijst button:first-child { border-top: 0; }
     .lijst button.aan { background: var(--misty-blue); font-weight: 600; }
-    .lijst .tel { font-size: 13px; }
+    .lijst .tel { font-size: 13px; white-space: nowrap; }
+    .leeg-lijst { padding: 12px 16px; font-size: 14px; }
     .koprij { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
-    .koprij h2 { font-size: 22px; margin: 0; flex: 1; }
+    .koprij h3 { font-family: var(--titel); font-weight: 900; text-transform: uppercase; font-size: 22px; margin: 0; flex: 1; }
     .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
     .kaart { display: block; cursor: pointer; }
-    .foto { position: relative; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: var(--subtitel); font-size: 15px; border: 1px solid var(--zwart); }
-    .foto input { position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; accent-color: var(--zwart); }
-    .kaart .naam2 { font-weight: 600; margin-top: 8px; font-size: 15px; }
-    .kaart .klein { font-size: 12px; line-height: 1.4; }
+    .foto { position: relative; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-family: var(--subtitel); font-size: 14px; border: 1px solid var(--zwart); background: var(--wit); overflow: hidden; }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .foto input { position: absolute; top: 10px; left: 10px; width: 22px; height: 22px; accent-color: var(--zwart); z-index: 2; }
+    .naam2 { font-weight: 600; margin-top: 8px; font-size: 15px; }
+    .klein { font-size: 12px; line-height: 1.4; }
     .kaart.onzeker { opacity: 0.55; cursor: default; }
-    .onzekerlabel { position: absolute; top: 10px; left: 10px; background: var(--wit); font-size: 11px; padding: 2px 8px; }
+    .onzekerlabel { position: absolute; top: 10px; left: 10px; background: var(--wit); font-size: 11px; padding: 2px 8px; z-index: 2; }
     .acties { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
-    .knop { padding: 12px 24px; border: 1px solid var(--zwart); background: var(--zwart); color: var(--wit); font-family: var(--titel); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
-    .knop.licht { background: var(--wit); color: var(--zwart); }
-    .melding { font-size: 14px; }
-    .melding.fout { color: #a00000; }
     .nieuw { background: var(--zwart); color: var(--wit); font-family: var(--titel); font-weight: 400; font-size: 10px; letter-spacing: 0.06em; padding: 3px 10px; margin-left: 8px; text-transform: uppercase; vertical-align: middle; }
     table.gegevens { width: 100%; border-collapse: collapse; background: var(--wit); font-size: 14px; }
     table.gegevens th, table.gegevens td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--earth-grey); vertical-align: top; }
     table.gegevens th { font-family: var(--titel); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; border-top: 0; background: var(--misty-blue); }
     .tabelrand { overflow-x: auto; }
+    [hidden] { display: none !important; }
     @media (max-width: 720px) { .werkvlak { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -51,13 +64,34 @@
     <p class="subtitel">Tool 01</p>
     <h1>Trendherkenning</h1>
     <p class="intro">Per trend zie je met foto welke artikelen erbij passen. Jij keurt goed wat klopt.</p>
-    <p style="margin-top:20px"><span class="label">Voorbeeldgegevens, verzonnen</span></p>
   </header>
 
   <main>
-    <section class="blok" aria-labelledby="scherm">
-      <p class="subtitel">Het scherm</p>
+    <section class="blok" aria-labelledby="bestand">
+      <p class="subtitel">Stap 1</p>
+      <h2 id="bestand">Kies je bestand</h2>
+      <div class="kader vlak">
+        <div class="rij">
+          <label class="veld">PIM-export als CSV <input type="file" id="invoer" accept=".csv,.txt,text/csv"></label>
+          <button class="knop licht" type="button" id="voorbeeld">Gebruik verzonnen voorbeeld</button>
+        </div>
+        <div class="rij">
+          <p class="melding" id="status" style="margin:0">Je bestand blijft in je browser. Het gaat nergens heen en wordt nergens bewaard.</p>
+        </div>
+        <div class="rij" id="opties" hidden>
+          <label class="veld">Seizoen <select id="seizoen"></select></label>
+          <label class="veld">Alleen toekennen bij zekerheid vanaf
+            <select id="grens"><option value="85">85%</option><option value="90" selected>90%</option><option value="95">95%</option></select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="blok" id="resultaat" aria-labelledby="scherm" hidden>
+      <p class="subtitel">Stap 2</p>
       <h2 id="scherm">Trends beoordelen</h2>
+      <p id="voorbeeldlabel" hidden><span class="label">Voorbeeldgegevens, verzonnen</span></p>
+      <div class="cijfers" id="cijfers"></div>
       <div class="werkvlak">
         <div>
           <p class="groepkop">Bestaande trends</p>
@@ -68,6 +102,7 @@
         <div>
           <div class="koprij" id="kop"></div>
           <div class="raster" id="raster"></div>
+          <div class="acties" id="meer"></div>
           <div class="acties" id="acties"></div>
         </div>
       </div>
@@ -80,24 +115,23 @@
     <section class="blok" aria-labelledby="gegevens">
       <p class="subtitel">Waar het scherm op leunt</p>
       <h2 id="gegevens">Gegevens die we gebruiken</h2>
-      <p>Alles in het scherm hierboven is verzonnen, maar heeft de vorm van de PIM-export. Zo heten de velden daar:</p>
+      <p>Zo heten de velden in de PIM-export. De tool zoekt de kolommen op naam.</p>
       <div class="tabelrand">
         <table class="gegevens">
           <thead><tr><th>Wat het scherm toont</th><th>Heet in de PIM-export</th><th>Waarvoor</th></tr></thead>
           <tbody>
             <tr><td>Artikelnummer</td><td>NC_Id</td><td>Herkent het artikel. Staat ook in de importlijst.</td></tr>
-            <tr><td>Naam van het artikel</td><td>Naam Ballegooyen Modes Nederlands</td><td>Titel onder de foto.</td></tr>
-            <tr><td>Soort artikel</td><td>Artikelgroep</td><td>Helpt de tool, bijvoorbeeld bij blouses of broeken.</td></tr>
-            <tr><td>Tekst bij het artikel</td><td>Omschrijving Ballegooyen Modes Nederlands</td><td>Een van de twee bronnen om een trend te herkennen.</td></tr>
-            <tr><td>Foto</td><td>Afbeeldingen</td><td>Eén foto-adres per artikel. De tweede bron, en voor jou het bewijs.</td></tr>
+            <tr><td>Naam van het artikel</td><td>Naam Ballegooyen Modes Nederlands</td><td>Titel onder de foto, en een van de plekken waar de tool zoekt.</td></tr>
+            <tr><td>Tekst bij het artikel</td><td>Omschrijving Ballegooyen Modes Nederlands</td><td>De tweede plek waar de tool naar woorden zoekt.</td></tr>
+            <tr><td>Foto</td><td>Afbeeldingen</td><td>De eerste foto van het artikel. Voor jou het bewijs.</td></tr>
             <tr><td>Huidige trend</td><td>Trend</td><td>Alleen artikelen zonder trend krijgen een voorstel.</td></tr>
-            <tr><td>Seizoen</td><td>Seizoenscode</td><td>Voor het filter op winter 2026.</td></tr>
+            <tr><td>Seizoen</td><td>Seizoenscode</td><td>Voor het filter, bijvoorbeeld W-2026.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:20px"><strong>Verzonnen in dit scherm:</strong> de voorgestelde trend per artikel, de zekerheid in procenten en de nieuwe trends. Die komen later van de AI.</p>
-      <p><strong>Niet gebruikt:</strong> Dessin (leeg in de export) en Materiaal (bijna nergens ingevuld).</p>
-      <p><strong>Vraag aan jou:</strong> klopt dit? Wat heet bij jullie anders, of ontbreekt er iets?</p>
+      <p style="margin-top:20px"><strong>Hoe de tool nu herkent:</strong> alleen op woorden in de naam en de omschrijving, zoals "ruit" of "glitter". Op de foto kijkt de tool nog niet. Dat volgt later met een AI-dienst. Daarom blijven veel artikelen nog leeg. Dat is bewust: liever leeg dan fout.</p>
+      <p><strong>Trends zonder woordenlijst:</strong> trends zoals Layering tops of Cadeaus kan de tool op tekst niet herkennen.</p>
+      <p><strong>Niet gebruikt:</strong> Dessin en Materiaal, omdat ze leeg zijn of bijna nergens zijn ingevuld.</p>
     </section>
   </main>
 
@@ -105,85 +139,156 @@
     <p>Jouw stijl, onze passie</p>
   </footer>
 
+  <script src="logica.js"></script>
   <script>
-    var NAMEN = ["Blouse Dakota", "Pantalon Ruiter", "Rok Lenthe", "Jurk Maud", "Top Sanne", "Vest Fleur", "Overshirt Bo", "Sjaal Isa"];
-    var KLEUREN = ["var(--misty-blue)", "var(--earth-grey)", "var(--mob-green)", "var(--wit)"];
-    function maak(basis, aantal, onzeker) {
-      var a = [];
-      for (var i = 0; i < aantal; i++) {
-        a.push({
-          id: String(9000000 + basis * 100 + i),
-          naam: NAMEN[i % NAMEN.length],
-          zeker: i >= aantal - onzeker ? 62 + i : 91 + (i * 3) % 9,
-          bron: ["foto", "foto en tekst", "foto"][i % 3],
-          ok: i < aantal - onzeker,
-          kleur: KLEUREN[i % 4]
-        });
-      }
-      return a;
+    var L = window.Trendlogica;
+    var gelezen = null, voorbeeldModus = false, groepen = null, huidig = null, goedgekeurd = {}, vink = {}, zichtbaar = 60;
+
+    function el(tag, attrs, kinderen) {
+      var e = document.createElement(tag);
+      Object.keys(attrs || {}).forEach(function (k) {
+        if (k === "tekst") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]);
+      });
+      (kinderen || []).forEach(function (c) { e.appendChild(c); });
+      return e;
     }
-    var TRENDS = [
-      { naam: "Checks", nieuw: false, a: maak(1, 8, 2) },
-      { naam: "Party", nieuw: false, a: maak(2, 7, 1) },
-      { naam: "Leather Look", nieuw: false, a: maak(3, 6, 1) },
-      { naam: "Cozy Jacks", nieuw: false, a: maak(4, 5, 0) },
-      { naam: "Panterprint", nieuw: true, a: maak(5, 6, 1) },
-      { naam: "Streepprint", nieuw: true, a: maak(6, 8, 1) }
-    ];
-    var huidig = 0, klaar = {};
-    function leeg(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
-    function aantalAan(t) { return t.a.filter(function (x) { return x.ok && x.v; }).length; }
+    function leegmaken(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+    function status(tekst, fout) { var s = document.getElementById("status"); s.textContent = tekst; s.className = "melding" + (fout ? " fout" : ""); }
+
+    function lees(tekst, voorbeeld) {
+      var r = L.bouwArtikelen(L.parseCsv(tekst));
+      if (r.ontbreekt.length) {
+        status("Deze kolommen vind ik niet: " + r.ontbreekt.join(", ") + ". Controleer of je de PIM-export hebt gekozen, opgeslagen als CSV.", true);
+        document.getElementById("opties").hidden = true; document.getElementById("resultaat").hidden = true;
+        return;
+      }
+      gelezen = r; voorbeeldModus = voorbeeld; goedgekeurd = {}; vink = {}; huidig = null;
+      var sel = document.getElementById("seizoen"); leegmaken(sel);
+      r.seizoenen.forEach(function (s) { sel.appendChild(el("option", { value: s, tekst: s })); });
+      if (r.seizoenen.indexOf("W-2026") !== -1) sel.value = "W-2026";
+      document.getElementById("opties").hidden = false;
+      status(r.artikelen.length + " artikelen gelezen.", false);
+      bereken();
+    }
+
+    function bereken() {
+      groepen = L.groepeer(gelezen, document.getElementById("seizoen").value, parseInt(document.getElementById("grens").value, 10));
+      goedgekeurd = {}; vink = {}; zichtbaar = 60;
+      huidig = groepen.trends.length ? groepen.trends[0].naam : null;
+      document.getElementById("resultaat").hidden = false;
+      document.getElementById("voorbeeldlabel").hidden = !voorbeeldModus;
+      var c = document.getElementById("cijfers"); leegmaken(c);
+      [["Zonder trend", groepen.zonder], ["Krijgen een voorstel", groepen.voorstel], ["Blijven leeg", groepen.leeg]].forEach(function (x) {
+        c.appendChild(el("div", {}, [el("b", { tekst: String(x[1]).replace(/\B(?=(\d{3})+(?!\d))/g, ".") }), el("span", { tekst: x[0] })]));
+      });
+      toon();
+    }
+
+    function trendDoor(naam) { return groepen.trends.filter(function (t) { return t.naam === naam; })[0]; }
+    function aangevinkt(t) { return t.items.filter(function (i) { return i.ok && vink[i.artikel.id] !== false; }); }
 
     function zijkant() {
       [false, true].forEach(function (nieuw, g) {
-        var h = "";
-        TRENDS.forEach(function (t, i) {
-          if (t.nieuw !== nieuw) return;
-          var tel = klaar[i] ? "Goedgekeurd: " + klaar[i] : t.a.filter(function (x) { return x.ok; }).length + " artikelen";
-          h += '<button type="button" data-i="' + i + '" class="' + (i === huidig ? "aan" : "") + '"><span>' + leeg(t.naam) + '</span><span class="tel">' + tel + "</span></button>";
+        var box = document.getElementById("lijst" + (g + 1)); leegmaken(box);
+        var lijst = groepen.trends.filter(function (t) { return t.nieuw === nieuw; });
+        if (!lijst.length) box.appendChild(el("div", { class: "leeg-lijst", tekst: "Geen voorstellen." }));
+        lijst.forEach(function (t) {
+          var n = t.items.filter(function (i) { return i.ok; }).length;
+          var b = el("button", { type: "button", class: t.naam === huidig ? "aan" : "" }, [
+            el("span", { tekst: t.naam }),
+            el("span", { class: "tel", tekst: goedgekeurd[t.naam] !== undefined ? "Goedgekeurd: " + goedgekeurd[t.naam] : n + (n === 1 ? " artikel" : " artikelen") })
+          ]);
+          b.onclick = function () { huidig = t.naam; zichtbaar = 60; toon(); };
+          box.appendChild(b);
         });
-        var el = document.getElementById("lijst" + (g + 1));
-        el.innerHTML = h;
-        el.querySelectorAll("button").forEach(function (b) { b.onclick = function () { huidig = +b.dataset.i; toon(); }; });
       });
     }
 
     function toon() {
-      var t = TRENDS[huidig], h = "";
-      t.a.forEach(function (x) { if (x.ok && x.v === undefined) x.v = true; });
       zijkant();
-      t.a.forEach(function (x) {
-        h += '<label class="kaart' + (x.ok ? "" : " onzeker") + '"><div class="foto" style="background:' + x.kleur + '">Foto uit de PIM'
-          + (x.ok ? '<input type="checkbox" data-id="' + x.id + '"' + (x.v ? " checked" : "") + ">" : '<span class="onzekerlabel">Te onzeker</span>')
-          + '</div><div class="naam2">' + leeg(x.naam) + '</div><div class="klein">NC_Id ' + x.id + "<br>" + x.zeker + "% zeker, herkend op " + x.bron + "</div></label>";
-      });
-      document.getElementById("kop").innerHTML = "<h2>" + leeg(t.naam) + (t.nieuw ? '<span class="nieuw">Nieuw voorstel</span>' : "") + '</h2><button class="knop licht" type="button" id="alles">Alles aan of uit</button>';
-      document.getElementById("raster").innerHTML = h;
-      document.getElementById("acties").innerHTML = '<button class="knop" type="button" id="keur">Keur ' + aantalAan(t) + " artikelen goed voor " + leeg(t.naam) + '</button><span class="melding" id="ms">'
-        + (klaar[huidig] ? "Goedgekeurd: " + klaar[huidig] + " artikelen." : t.nieuw ? "Maak deze trend ook aan in de PIM voordat je importeert." : "Vage artikelen zijn onder de zekerheidsgrens en blijven leeg.") + "</span>";
-      document.querySelectorAll("#raster input").forEach(function (c) {
-        c.onchange = function () { t.a.forEach(function (x) { if (x.id === c.dataset.id) x.v = c.checked; }); delete klaar[huidig]; toon(); };
-      });
-      document.getElementById("alles").onclick = function () {
-        var iets = t.a.some(function (x) { return x.ok && x.v; });
-        t.a.forEach(function (x) { if (x.ok) x.v = !iets; });
-        delete klaar[huidig]; toon();
+      var kop = document.getElementById("kop"), raster = document.getElementById("raster"), meer = document.getElementById("meer"), acties = document.getElementById("acties");
+      leegmaken(kop); leegmaken(raster); leegmaken(meer); leegmaken(acties);
+      var t = huidig ? trendDoor(huidig) : null;
+      if (!t) { kop.appendChild(el("h3", { tekst: "Geen voorstellen" })); acties.appendChild(el("p", { class: "melding", tekst: "Bij deze zekerheidsgrens past geen enkel artikel zonder trend bij een trend. Probeer een lagere grens of kies ander seizoen." })); return; }
+
+      var h = el("h3", { tekst: t.naam });
+      if (t.nieuw) h.appendChild(el("span", { class: "nieuw", tekst: "Nieuw voorstel" }));
+      kop.appendChild(h);
+      var alles = el("button", { type: "button", class: "knop licht", tekst: "Alles aan of uit" });
+      alles.onclick = function () {
+        var iets = aangevinkt(t).length > 0;
+        t.items.forEach(function (i) { if (i.ok) vink[i.artikel.id] = !iets; });
+        delete goedgekeurd[t.naam]; toon();
       };
-      document.getElementById("keur").onclick = function () {
-        var n = aantalAan(t), ms = document.getElementById("ms");
-        if (!n) { ms.className = "melding fout"; ms.textContent = "Vink eerst minstens één artikel aan."; return; }
-        klaar[huidig] = n; toon();
+      kop.appendChild(alles);
+
+      t.items.slice(0, zichtbaar).forEach(function (i) {
+        var a = i.artikel;
+        var foto = el("div", { class: "foto" }, [el("span", { tekst: "Foto niet te laden" })]);
+        if (a.foto) {
+          var img = el("img", { src: a.foto, alt: a.naam, loading: "lazy", referrerpolicy: "no-referrer" });
+          img.onerror = function () { img.remove(); };
+          foto.insertBefore(img, foto.firstChild);
+        }
+        if (i.ok) {
+          var cb = el("input", { type: "checkbox" });
+          cb.checked = vink[a.id] !== false;
+          cb.onchange = function () { vink[a.id] = cb.checked; delete goedgekeurd[t.naam]; toon(); };
+          foto.appendChild(cb);
+        } else foto.appendChild(el("span", { class: "onzekerlabel", tekst: "Te onzeker" }));
+        raster.appendChild(el("label", { class: "kaart" + (i.ok ? "" : " onzeker") }, [
+          foto,
+          el("div", { class: "naam2", tekst: a.naam }),
+          el("div", { class: "klein", tekst: "NC_Id " + a.id + ", " + i.zeker + "% zeker. " + i.reden })
+        ]));
+      });
+      if (t.items.length > zichtbaar) {
+        var m = el("button", { type: "button", class: "knop licht", tekst: "Toon meer (" + (t.items.length - zichtbaar) + " te gaan)" });
+        m.onclick = function () { zichtbaar += 60; toon(); };
+        meer.appendChild(m);
+      }
+
+      var n = aangevinkt(t).length;
+      var keur = el("button", { type: "button", class: "knop", tekst: "Keur " + n + (n === 1 ? " artikel" : " artikelen") + " goed voor " + t.naam });
+      var ms = el("span", { class: "melding", tekst: goedgekeurd[t.naam] !== undefined ? "Goedgekeurd: " + goedgekeurd[t.naam] + " artikelen."
+        : t.nieuw ? "Maak deze trend ook aan in de PIM voordat je importeert." : "Vage artikelen zijn onder de zekerheidsgrens en blijven leeg." });
+      keur.onclick = function () {
+        var k = aangevinkt(t).length;
+        if (!k) { ms.className = "melding fout"; ms.textContent = "Vink eerst minstens één artikel aan."; return; }
+        goedgekeurd[t.naam] = k; toon();
       };
+      acties.appendChild(keur); acties.appendChild(ms);
     }
 
     document.getElementById("download").onclick = function () {
-      var n = 0, k = 0, m = document.getElementById("melding");
-      Object.keys(klaar).forEach(function (i) { n += klaar[i]; k++; });
-      if (!n) { m.className = "melding fout"; m.textContent = "Keur eerst een trend goed."; return; }
-      m.className = "melding";
-      m.textContent = "Importlijst klaar met " + n + " artikelen uit " + k + " goedgekeurde trends. In dit voorbeeld wordt er nog niets gedownload.";
+      var m = document.getElementById("melding"), regels = [], k = 0;
+      if (groepen) groepen.trends.forEach(function (t) {
+        if (goedgekeurd[t.naam] === undefined) return;
+        k++;
+        aangevinkt(t).forEach(function (i) { regels.push({ id: i.artikel.id, trend: t.naam }); });
+      });
+      if (!regels.length) { m.className = "melding fout"; m.textContent = "Keur eerst een trend goed."; return; }
+      var blob = new Blob([L.maakImport(regels)], { type: "text/csv;charset=utf-8" });
+      var a = el("a", { href: URL.createObjectURL(blob), download: "trend-importlijst.csv" });
+      document.body.appendChild(a); a.click(); a.remove();
+      m.className = "melding"; m.textContent = "Importlijst gedownload met " + regels.length + " artikelen uit " + k + " goedgekeurde trends.";
     };
-    toon();
+
+    function leesBestand(file) {
+      if (!file) return;
+      file.arrayBuffer().then(function (buf) {
+        var tekst = new TextDecoder("utf-8").decode(buf);
+        if (tekst.indexOf("�") !== -1) tekst = new TextDecoder("windows-1252").decode(buf);
+        lees(tekst, false);
+      }).catch(function () { status("Dit bestand kan ik niet lezen.", true); });
+    }
+    document.getElementById("invoer").onchange = function (e) { leesBestand(e.target.files[0]); };
+    document.getElementById("voorbeeld").onclick = function () {
+      fetch("voorbeeld-verzonnen.csv").then(function (r) { return r.text(); }).then(function (t) { lees(t, true); })
+        .catch(function () { status("Het voorbeeld kan ik niet laden.", true); });
+    };
+    document.getElementById("seizoen").onchange = bereken;
+    document.getElementById("grens").onchange = bereken;
   </script>
 </body>
 </html>
