@@ -118,3 +118,11 @@ Liever niet verhuizen maar een kopie? Een fork houdt de geschiedenis, maar blijf
 ## Waar we gebleven zijn
 
 (Hier schrijft Claude aan het eind van elke sessie op wat er gebouwd is, waar de deelnemer gebleven is en wat de volgende stap is.)
+
+**Stand van 17 december 2026: Tool 1, Trendherkenning (`public/tools/trendherkenning/`)**
+- Doel: Ballegooyen Modes heeft een PIM met per artikel een veld Trend (Eigenschappen, Trend) dat op de shop als filter dient. De tool vult dat veld voor artikelen die nog geen trend hebben, met trends uit de PIM en nieuwe voorstellen. XPRT heeft geen veld voor trend.
+- Gebouwd en online: de deelnemer kiest een PIM-export als CSV (of het verzonnen voorbeeld), de tool leest die alleen in de browser, herkent trends op woorden in naam en omschrijving, toont per trend de artikelen met foto, laat goedkeuren en maakt een importlijst (NC_Id en Trend, puntkomma, één trend per artikel).
+- Afspraken van Myrthe: alleen artikelen zonder trend en van het gekozen seizoen (W-2026); alleen toekennen bij echt goede zekerheid (anders blijft het veld leeg, grens instelbaar, start 90%); één trend per artikel; nieuwe trends eerst door haar laten goedkeuren, zij maakt ze zelf aan in de PIM; de PIM leest een lijst in.
+- De PIM-export gebruikt NC_Id als sleutel. De kolom Afbeeldingen bevat één foto-adres per artikel (cdn.nextchapter-ecommerce.com). Of die foto's in haar browser laden, is nog niet gecontroleerd met echte gegevens.
+- Nog niet gedaan: foto's laten beoordelen door een AI-dienst (sleutel `KOPPEL_`, wachtwoord op de tools verplicht, bestedingslimiet, eerst test met 30 artikelen, kosten ca. $0,0006 per artikel met Haiku 5.5), nieuwe trends ontdekken uit foto's, directe PIM-koppeling.
+- Vóór Myrthe haar echte exportbestand in de tool kiest: eerst een wachtwoord op de tools zetten (`TOOL_WACHTWOORD`). Nu staan de tools nog open.
